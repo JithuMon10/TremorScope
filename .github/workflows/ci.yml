@@ -1,0 +1,21 @@
+﻿name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Verify docs and JS syntax
+        run: |
+          test -f README.md
+          test -f LICENSE
+          find . -name '*.js' -not -path './node_modules/*' -print0 | xargs -0 -r -n1 node --check
